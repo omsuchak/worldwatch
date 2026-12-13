@@ -1,6 +1,7 @@
 import asyncio
 import io
 import logging
+import time
 from typing import Optional
 
 import httpx
@@ -35,13 +36,29 @@ def trim_letterbox(img: Image.Image, thresh: int = 18) -> Image.Image:
     return img.crop((cols[0], rows[0], cols[-1] + 1, rows[-1] + 1))
 
 
+MAX_IMAGE_BYTES = 10 * 1024 * 1024
+
+
+async def _get_image_bytes(client: httpx.AsyncClient, url: str) -> Optional[bytes]:
+    async with client.stream("GET", url) as r:
+        if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image"):
+            return None
+        buf = bytearray()
+        async for chunk in r.aiter_bytes():
+            buf += chunk
+            if len(buf) > MAX_IMAGE_BYTES:
+                return None
+        return bytes(buf)
+
+
 async def fetch_frame(client: httpx.AsyncClient, cam: Cam) -> Optional[Image.Image]:
     for url in candidate_urls(cam):
         try:
-            r = await client.get(url, params={"t": int(asyncio.get_event_loop().time())})
-            if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image"):
+            busted = f"{url}{'&' if '?' in url else '?'}t={int(time.time())}"
+            data = await _get_image_bytes(client, busted)
+            if data is None:
                 continue
-            img = Image.open(io.BytesIO(r.content)).convert("RGB")
+            img = Image.open(io.BytesIO(data)).convert("RGB")
             if img.width < 200:
                 continue
             return trim_letterbox(img)
