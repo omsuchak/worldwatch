@@ -51,7 +51,13 @@ class Engine:
             if st is None:
                 continue
             fired = datetime.fromisoformat(e["ts"]).timestamp()
-            st.last_fired[f"{e['type']}:{e['label']}"] = fired
+            details = e["details"]
+            if e["type"] == "weather":
+                labels = [details.get("to", e["label"])]
+            else:
+                labels = [e["label"], *details.get("also", [])]
+            for label in labels:
+                st.last_fired[f"{e['type']}:{label}"] = fired
             if e["type"] == "sky":
                 st.sky_fired_day[e["label"].split()[-1]] = e["ts"][:10]
 

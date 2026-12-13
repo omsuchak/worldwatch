@@ -129,6 +129,6 @@ def recent_events(hours: int = 6) -> list[dict]:
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat(timespec="seconds")
     with _lock:
         rows = _conn.execute(
-            "SELECT cam_id, type, label, ts FROM events WHERE ts >= ? ORDER BY id", (cutoff,)
+            "SELECT cam_id, type, label, ts, details FROM events WHERE ts >= ? ORDER BY id", (cutoff,)
         ).fetchall()
-    return [dict(r) for r in rows]
+    return [{**dict(r), "details": json.loads(r["details"] or "{}")} for r in rows]
