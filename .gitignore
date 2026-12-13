@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+watcher/data/
+*.pt
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo
