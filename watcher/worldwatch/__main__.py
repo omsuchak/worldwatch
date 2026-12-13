@@ -28,7 +28,8 @@ def main():
 
         from .api import create_app
 
-        uvicorn.run(create_app(watch=not args.no_watch), host=args.host, port=args.port)
+        uvicorn.run(create_app(watch=not args.no_watch), host=args.host, port=args.port,
+                    timeout_graceful_shutdown=5)
     elif args.cmd == "watch":
         from .cams import load_cams
         from .engine import Engine
