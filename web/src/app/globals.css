@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  color: #ededed;
+  background: radial-gradient(1200px 600px at 10% -10%, #13233f 0%, transparent 60%), #070b14;
+  min-height: 100vh;
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip,
+.leaflet-tooltip {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.leaflet-popup-content a {
+  color: #93c5fd;
+}
+
+/* Free OpenStreetMap tiles, recoloured to a dark theme. */
+.ww-dark-tiles {
+  filter: invert(1) hue-rotate(200deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}

@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+web/out
+watcher/data
+watcher/.venv
+**/__pycache__
+*.pt
+**/.env
+**/.env.*
+.git
