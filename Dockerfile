@@ -28,4 +28,4 @@ WORKDIR /home/user/app/watcher
 RUN python -c "from worldwatch.detect import Detector; Detector()"
 
 EXPOSE 7860
-CMD ["sh", "-c", "python -m worldwatch serve --host 0.0.0.0 --port ${PORT}"]
+CMD ["sh", "-c", "exec python -m worldwatch serve --host 0.0.0.0 --port ${PORT}"]
