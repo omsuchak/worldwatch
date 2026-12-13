@@ -40,7 +40,7 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as tmp:
         readme = Path(tmp) / "README.md"
-        readme.write_text(SPACE_HEADER + (ROOT / "README.md").read_text())
+        readme.write_text(SPACE_HEADER + (ROOT / "README.md").read_text(encoding="utf-8"), encoding="utf-8")
         api.upload_folder(
             repo_id=space_id, repo_type="space", folder_path=ROOT,
             allow_patterns=["Dockerfile", ".dockerignore", "watcher/**", "web/**"],
