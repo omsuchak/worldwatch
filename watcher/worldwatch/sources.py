@@ -39,7 +39,7 @@ def trim_letterbox(img: Image.Image, thresh: int = 18) -> Image.Image:
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 
 
-async def _get_image_bytes(client: httpx.AsyncClient, url: str) -> Optional[bytes]:
+async def _get_image_bytes(client: httpx.AsyncClient, url: httpx.URL) -> Optional[bytes]:
     async with client.stream("GET", url) as r:
         if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image"):
             return None
@@ -54,7 +54,7 @@ async def _get_image_bytes(client: httpx.AsyncClient, url: str) -> Optional[byte
 async def fetch_frame(client: httpx.AsyncClient, cam: Cam) -> Optional[Image.Image]:
     for url in candidate_urls(cam):
         try:
-            busted = f"{url}{'&' if '?' in url else '?'}t={int(time.time())}"
+            busted = httpx.URL(url).copy_merge_params({"t": int(time.time())})
             data = await _get_image_bytes(client, busted)
             if data is None:
                 continue
