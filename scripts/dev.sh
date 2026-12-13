@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PY="${PYTHON:-python3}"
 if [ -x "$ROOT/watcher/.venv/bin/python" ]; then PY="$ROOT/watcher/.venv/bin/python"; fi
 
-(cd "$ROOT/watcher" && "$PY" -m worldwatch serve --port 8000) &
+(cd "$ROOT/watcher" && exec "$PY" -m worldwatch serve --port 8000) &
 WATCHER=$!
 trap 'kill $WATCHER 2>/dev/null || true' EXIT
 
