@@ -100,7 +100,8 @@ class Engine:
         change = scene.frame_change(st.prev_small, small)
         st.prev_small = small
         log.debug("%s change=%.4f", cam.id, change)
-        if change < MIN_CHANGE and st.present is not None and st.weather_state is not None:
+        weather_pending = sun > 3 and bool(st.weather_history) and st.weather_history[-1] != st.weather_state
+        if change < MIN_CHANGE and st.present is not None and st.weather_state is not None and not weather_pending:
             db.upsert_status(cam.id, now_ts.isoformat(timespec="seconds"), True, st.weather_state, sun)
             return []
 
