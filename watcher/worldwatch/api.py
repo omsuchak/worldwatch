@@ -22,9 +22,15 @@ def create_app(watch: bool = True) -> FastAPI:
     cams = load_cams()
     subscribers: set[asyncio.Queue] = set()
 
+    def _offer(q: asyncio.Queue, event: dict):
+        try:
+            q.put_nowait(event)
+        except asyncio.QueueFull:
+            pass  # slow subscriber: drop rather than buffer without limit
+
     def broadcast(event: dict):
         for q in list(subscribers):
-            loop.call_soon_threadsafe(q.put_nowait, event)
+            loop.call_soon_threadsafe(_offer, q, event)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -70,7 +76,7 @@ def create_app(watch: bool = True) -> FastAPI:
 
     @app.get("/api/stream")
     async def stream(request: Request):
-        q: asyncio.Queue = asyncio.Queue()
+        q: asyncio.Queue = asyncio.Queue(maxsize=100)
         subscribers.add(q)
 
         async def gen():
