@@ -45,7 +45,7 @@ def main() -> None:
             repo_id=space_id, repo_type="space", folder_path=ROOT,
             allow_patterns=["Dockerfile", ".dockerignore", "watcher/**", "web/**"],
             ignore_patterns=["**/node_modules/**", "**/.next/**", "web/out/**", "watcher/data/**",
-                             "watcher/.venv/**", "**/__pycache__/**", "*.pt", "**/.env"],
+                             "watcher/.venv/**", "**/__pycache__/**", "*.pt", "**/.env", "**/.env.*"],
             commit_message="Deploy Worldwatch",
         )
         api.upload_file(path_or_fileobj=readme, path_in_repo="README.md", repo_id=space_id, repo_type="space")
