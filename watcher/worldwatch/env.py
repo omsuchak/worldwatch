@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 
 
@@ -13,4 +14,9 @@ def load_dotenv() -> None:
             if not line or line.startswith("#") or "=" not in line:
                 continue
             key, _, value = line.partition("=")
-            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+            value = value.strip()
+            if value[:1] in ('"', "'") and value.count(value[0]) >= 2:
+                value = value[1:value.index(value[0], 1)]
+            else:
+                value = re.split(r"\s+#", value, maxsplit=1)[0].strip()
+            os.environ.setdefault(key.strip(), value)
