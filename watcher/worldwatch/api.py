@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import db
 from .cams import load_cams
-from .config import THUMB_DIR
+from .config import THUMB_DIR, WEB_DIR
 
 log = logging.getLogger(__name__)
 
@@ -93,5 +93,8 @@ def create_app(watch: bool = True) -> FastAPI:
 
         return StreamingResponse(gen(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    if WEB_DIR.is_dir():
+        app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
 
     return app

@@ -5,6 +5,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = Path(os.environ.get("WW_DATA_DIR", ROOT / "data"))
 THUMB_DIR = DATA_DIR / "thumbs"
 DB_PATH = DATA_DIR / "worldwatch.sqlite"
+WEB_DIR = Path(os.environ.get("WW_WEB_DIR", ROOT.parent / "web" / "out"))
 CAMS_PATH = Path(os.environ.get("WW_CAMS", ROOT / "cams.json"))
 
 INTERVAL_SECONDS = int(os.environ.get("WW_INTERVAL", "300"))

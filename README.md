@@ -155,6 +155,31 @@ Please pick cameras that point at nature, not at people, and respect each camera
 
 ## Hosting for free
 
+### Hugging Face Spaces (recommended)
+
+The [`Dockerfile`](Dockerfile) builds one container that runs the watcher, the API and the web app on port 7860.
+Hugging Face's free CPU Spaces (2 vCPU, 16 GB RAM) run it with a public URL.
+
+1. Create a free account at https://huggingface.co/join.
+2. Create a token with **Write** access at https://huggingface.co/settings/tokens.
+3. Deploy:
+
+   ```bash
+   pip install huggingface_hub
+   HF_TOKEN=hf_your_token python scripts/deploy_hf_space.py your-username/worldwatch
+   ```
+
+   Any `WINDY_API_KEY` or `GEMINI_API_KEY` set in your shell is saved as a Space **secret**, never in the files.
+   You can also add keys later in the Space's **Settings → Variables and secrets**.
+4. The Space builds in about 5–10 minutes. Then open `https://huggingface.co/spaces/your-username/worldwatch`.
+
+Free Spaces sleep after 48 hours without visitors and wake up on the next visit. Their disk is not persistent,
+so the event history starts fresh after a restart or sleep.
+
+Test the same container locally with `docker build -t worldwatch . && docker run -p 7860:7860 worldwatch`.
+
+### Other options
+
 - **Your own computer:** `./scripts/dev.sh`. A laptop CPU easily handles about 50 cameras every 5 minutes (a full check of 35 cams takes about 15 s).
 - **Always-on:** Oracle Cloud's "Always Free" ARM VM (4 cores, 24 GB RAM) runs the watcher and the web app comfortably.
   Run `python -m worldwatch serve --host 0.0.0.0`, then `npm run build && npm start` in `web/`.
